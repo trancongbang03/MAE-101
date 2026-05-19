@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề Thi Trắc Nghiệm Định Thức Ma Trận</title>
+
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #003366, #0055aa);
+      color: white;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 34px;
+    }
+
+    header p {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    .container {
+      width: 95%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      margin-top: 40px;
+      padding: 15px;
+      border-left: 8px solid #0055aa;
+      background: white;
+      font-size: 26px;
+      font-weight: bold;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .question {
+      background: white;
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .question:hover {
+      transform: translateY(-2px);
+    }
+
+    .question h3 {
+      margin-top: 0;
+      color: #003366;
+    }
+
+    .option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px;
+      margin-top: 10px;
+      border: 2px solid #d9d9d9;
+      border-radius: 8px;
+      background: #fafafa;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 16px;
+    }
+
+    .option:hover {
+      background: #eef5ff;
+    }
+
+    .correct {
+      background: #d4edda !important;
+      border-color: #28a745 !important;
+      color: #155724;
+      font-weight: bold;
+    }
+
+    .wrong {
+      background: #f8d7da !important;
+      border-color: #dc3545 !important;
+      color: #721c24;
+      font-weight: bold;
+    }
+
+    .explanation {
+      margin-top: 15px;
+      padding: 15px;
+      border-left: 5px solid #0055aa;
+      background: #eef5ff;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .tip {
+      margin-top: 10px;
+      padding: 10px;
+      background: #fff8d6;
+      border-left: 5px solid #ffb300;
+      border-radius: 6px;
+    }
+
+    .score-board {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #002244;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .footer {
+      margin-top: 50px;
+      padding: 30px;
+      background: #002244;
+      color: white;
+      text-align: center;
+    }
+
+    .download-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 14px 25px;
+      background: #28a745;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .download-btn:hover {
+      background: #1f8a37;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ĐỀ THI TRẮC NGHIỆM TƯƠNG TÁC</h1>
+  <p>Chủ đề: Định thức của ma trận – Theo phong cách Dr.rer.nat Duymt</p>
+</header>
+
+<div class="score-board">
+  Điểm hiện tại: <span id="score">0</span> / 20
+</div>
+
+<div class="container" id="quizContainer"></div>
+
+<div class="footer">
+  <h2>Thông điệp cuối cùng</h2>
+  <p>
+    “Định thức không chỉ là công thức \(ad-bc\), mà là linh hồn của phép biến đổi không gian.”
+  </p>
+
+  <a class="download-btn" download="de-thi-dinh-thuc.html" href="" id="downloadLink">
+    Tải file HTML đề thi
+  </a>
+</div>
+
+<script>
+const questions = [
+  // LÝ THUYẾT
+  {
+    type: 'Lý thuyết',
+    level: 'Cơ bản',
+    question: '1. Ý nghĩa hình học của định thức ma trận là gì?',
+    options: [
+      'Số hàng của ma trận',
+      'Hệ số phóng đại diện tích hoặc thể tích',
+      'Tổng các phần tử đường chéo',
+      'Số nghiệm của hệ phương trình'
+    ],
+    answer: 1,
+    explanation: 'Định thức cho biết ma trận phóng đại hay thu nhỏ diện tích/thể tích bao nhiêu lần sau phép biến đổi tuyến tính.',
+    tip: 'Hãy nhớ ẩn dụ “chiếc kính lúp của không gian”.'
+  },
+  {
+    type: 'Lý thuyết',
+    level: 'Cơ bản',
+    question: '2. Nếu \(\det(A)=0\) thì điều gì xảy ra?',
+    options: [
+      'Ma trận khả nghịch',
+      'Không gian bị bẹp',
+      'Ma trận luôn đối xứng',
+      'Hệ luôn vô nghiệm'
+    ],
+    answer: 1,
+    explanation: 'Định thức bằng 0 nghĩa là ma trận làm mất chiều của không gian, biến hình thành “bẹp”.',
+    tip: 'Nhớ triết lý DUYMT: “mất sự khác biệt”.'
+  },
+  {
+    type: 'Lý thuyết',
+    level: 'Cơ bản',
+    question: '3. Điều kiện để ma trận nghịch đảo tồn tại là gì?',
+    options: [
+      '\\(\\det(A)=0\\)',
+      '\\(\\det(A)>10\\)',
+      '\\(\\det(A)\\neq0\\)',
+      'Ma trận phải vuông cấp 2'
+    ],
+    answer: 2,
+    explanation: 'Một ma trận vuông chỉ khả nghịch khi định thức khác 0.',
+    tip: 'Hãy liên hệ với việc “khôi phục được bản gốc”.'
+  },
+  {
+    type: 'Lý thuyết',
+    level: 'Cơ bản',
+    question: '4. Công thức định thức ma trận \(2\\times2\) là gì?',
+    options: [
+      '\\(ab+cd\\)',
+      '\\(ad+bc\\)',
+      '\\(ac-bd\\)',
+      '\\(ad-bc\\)'
+    ],
+    answer: 3,
+    explanation: 'Định thức của ma trận cấp 2 được tính bằng tích đường chéo chính trừ tích đường chéo phụ.',
+    tip: 'Nhớ câu: “chéo chính trừ chéo phụ”.'
+  },
+  {
+    type: 'Lý thuyết',
+    level: 'Cơ bản',
+    question: '5. Quy tắc thường dùng để tính định thức ma trận \(3\\times3\) là gì?',
+    options: [
+      'Quy tắc Cramer',
+      'Quy tắc đạo hàm',
+      'Quy tắc Sarrus',
+      'Quy tắc Gauss'
+    ],
+    answer: 2,
+    explanation: 'Quy tắc Sarrus giúp tính nhanh định thức ma trận cấp 3 bằng các đường chéo.',
+    tip: '“3 chéo xuôi cộng, 3 chéo ngược trừ”.'
+  },
+
+  // DỄ
+  {
+    type: 'Bài tập dễ',
+    level: 'Dễ',
+    question: '6. Tính \\('+
+    '\\det\\begin{pmatrix}2 & 0\\\\0 & 1\\end{pmatrix}\\)',
+    options: ['0', '1', '2', '3'],
+    answer: 2,
+    explanation: '\\(\\det = 2\\cdot1 - 0\\cdot0 = 2\\).',
+    tip: 'Ma trận chéo → nhân các phần tử đường chéo chính.'
+  },
+  {
+    type: 'Bài tập dễ',
+    level: 'Dễ',
+    question: '7. Tính \\('+
+    '\\det\\begin{pmatrix}3 & 1\\\\2 & 4\\end{pmatrix}\\)',
+    options: ['10', '12', '14', '8'],
+    answer: 0,
+    explanation: '\\(3\\cdot4 - 1\\cdot2 = 12 - 2 = 10\\).',
+    tip: 'Luôn làm “chéo chính trừ chéo phụ”.'
+  },
+  {
+    type: 'Bài tập dễ',
+    level: 'Dễ',
+    question: '8. Nếu \\('+
+    '\\det(A)=5\\) và \\('+
+    '\\det(B)=2\\), thì \\('+
+    '\\det(AB)=?\\)',
+    options: ['7', '10', '3', '25'],
+    answer: 1,
+    explanation: 'Tính chất: \\(\\det(AB)=\\det(A)\\det(B)=5\\cdot2=10\\).',
+    tip: 'Định thức của tích = tích các định thức.'
+  },
+  {
+    type: 'Bài tập dễ',
+    level: 'Dễ',
+    question: '9. Tính \\('+
+    '\\det\\begin{pmatrix}1 & 2\\\\3 & 6\\end{pmatrix}\\)',
+    options: ['0', '6', '12', '9'],
+    answer: 0,
+    explanation: '\\(1\\cdot6 - 2\\cdot3 = 6-6=0\\). Hai hàng phụ thuộc tuyến tính.',
+    tip: 'Nếu một hàng là bội của hàng kia → định thức bằng 0.'
+  },
+  {
+    type: 'Bài tập dễ',
+    level: 'Dễ',
+    question: '10. Ma trận nào sau đây khả nghịch?',
+    options: [
+      '\\(\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}\\)',
+      '\\(\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}\\)',
+      '\\(\\begin{pmatrix}3&6\\\\1&2\\end{pmatrix}\\)',
+      '\\(\\begin{pmatrix}0&0\\\\0&0\\end{pmatrix}\\)'
+    ],
+    answer: 1,
+    explanation: 'Định thức ma trận thứ hai bằng \\(2\\cdot2-1\\cdot1=3\\neq0\\).',
+    tip: 'Chỉ cần kiểm tra định thức khác 0.'
+  },
+
+  // TRUNG BÌNH
+  {
+    type: 'Bài tập trung bình',
+    level: 'Trung bình',
+    question: '11. Tính \\('+
+    '\\det\\begin{pmatrix}1&2&3\\\\0&1&4\\\\5&6&0\\end{pmatrix}\\)',
+    options: ['1', '-1', '5', '10'],
+    answer: 0,
+    explanation: 'Áp dụng quy tắc Sarrus ta được \\(1+40+0-(15+24+1)=41-40=1\\).',
+    tip: 'Viết lại 2 cột đầu để tránh nhầm dấu.'
+  },
+  {
+    type: 'Bài tập trung bình',
+    level: 'Trung bình',
+    question: '12. Nếu đổi chỗ hai hàng của ma trận thì định thức:',
+    options: [
+      'Không đổi',
+      'Đổi dấu',
+      'Nhân đôi',
+      'Bằng 0'
+    ],
+    answer: 1,
+    explanation: 'Một tính chất cơ bản: đổi chỗ hai hàng làm định thức đổi dấu.',
+    tip: 'Đổi hàng = đổi chiều định hướng không gian.'
+  },
+  {
+    type: 'Bài tập trung bình',
+    level: 'Trung bình',
+    question: '13. Tính \\('+
+    '\\det\\begin{pmatrix}4&2\\\\1&3\\end{pmatrix}\\)',
+    options: ['10', '12', '8', '6'],
+    answer: 0,
+    explanation: '\\(4\\cdot3 - 2\\cdot1 = 12-2=10\\).',
+    tip: 'Đừng quên thứ tự trừ.'
+  },
+  {
+    type: 'Bài tập trung bình',
+    level: 'Trung bình',
+    question: '14. Nếu nhân toàn bộ một hàng với 3 thì định thức:',
+    options: [
+      'Không đổi',
+      'Nhân 3',
+      'Chia 3',
+      'Bằng 0'
+    ],
+    answer: 1,
+    explanation: 'Định thức thay đổi theo đúng hệ số nhân của hàng.',
+    tip: 'Kéo dãn không gian gấp 3 → diện tích/thể tích cũng gấp 3.'
+  },
+  {
+    type: 'Bài tập trung bình',
+    level: 'Trung bình',
+    question: '15. Tính \\('+
+    '\\det\\begin{pmatrix}2&1\\\\5&3\\end{pmatrix}\\)',
+    options: ['1', '2', '3', '4'],
+    answer: 0,
+    explanation: '\\(2\\cdot3 - 1\\cdot5 = 6-5=1\\).',
+    tip: 'Tính nhẩm nhanh bằng tích chéo.'
+  },
+
+  // KHÓ
+  {
+    type: 'Bài tập khó',
+    level: 'Khó',
+    question: '16. Cho \\('+
+    'A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}\\). Điều gì đúng?',
+    options: [
+      'A khả nghịch',
+      'A có định thức bằng 1',
+      'A làm bẹp không gian',
+      'A là ma trận đơn vị'
+    ],
+    answer: 2,
+    explanation: '\\(\\det(A)=1\\cdot4 - 2\\cdot2 =0\\). Không gian bị bẹp.',
+    tip: 'Hai hàng tỉ lệ → mất chiều → định thức 0.'
+  },
+  {
+    type: 'Bài tập khó',
+    level: 'Khó',
+    question: '17. Nếu \\('+
+    '\\det(A)= -2\\), điều gì đúng?',
+    options: [
+      'Không gian bị bẹp',
+      'Không gian bị đảo hướng',
+      'Ma trận không khả nghịch',
+      'Diện tích bằng 0'
+    ],
+    answer: 1,
+    explanation: 'Định thức âm nghĩa là phép biến đổi làm đảo hướng của không gian.',
+    tip: 'Dấu âm thường gắn với phản xạ hoặc đảo chiều.'
+  },
+  {
+    type: 'Bài tập khó',
+    level: 'Khó',
+    question: '18. Tính \\('+
+    '\\det\\begin{pmatrix}2&0&1\\\\3&0&0\\\\5&1&1\\end{pmatrix}\\)',
+    options: ['3', '-3', '5', '7'],
+    answer: 0,
+    explanation: 'Theo Sarrus: \\(0+0+3-(0+0+0)=3\\).',
+    tip: 'Hãy tận dụng nhiều số 0 để tính nhanh.'
+  },
+  {
+    type: 'Bài tập khó',
+    level: 'Khó',
+    question: '19. Nếu một ma trận có hai hàng giống nhau thì định thức:',
+    options: [
+      'Bằng 1',
+      'Âm',
+      'Bằng 0',
+      'Không xác định'
+    ],
+    answer: 2,
+    explanation: 'Hai hàng giống nhau nghĩa là không gian bị mất chiều.',
+    tip: 'Hai hàng trùng nhau → hình bình hành co thành đoạn thẳng.'
+  },
+  {
+    type: 'Bài tập khó',
+    level: 'Khó',
+    question: '20. Cho \\('+
+    '\\det(A)=4\\). Khi nhân ma trận A với ma trận B có \\('+
+    '\\det(B)= -2\\), thì \\('+
+    '\\det(AB)=?\\)',
+    options: ['-8', '8', '2', '-2'],
+    answer: 0,
+    explanation: '\\(\\det(AB)=\\det(A)\\det(B)=4\\cdot(-2)=-8\\).',
+    tip: 'Nhân định thức như nhân các hệ số phóng đại.'
+  }
+];
+
+const container = document.getElementById('quizContainer');
+let score = 0;
+let answered = 0;
+
+function createQuestion(q, index) {
+  const div = document.createElement('div');
+  div.className = 'question';
+
+  div.innerHTML = `
+    <h3>${q.question}</h3>
+    <p><strong>Loại:</strong> ${q.type} | <strong>Mức độ:</strong> ${q.level}</p>
+  `;
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = opt;
+
+    btn.onclick = () => {
+      if (div.dataset.answered) return;
+
+      div.dataset.answered = 'true';
+      answered++;
+
+      const buttons = div.querySelectorAll('.option');
+
+      buttons.forEach((b, idx) => {
+        if (idx === q.answer) {
+          b.classList.add('correct');
+        }
+      });
+
+      if (i === q.answer) {
+        btn.classList.add('correct');
+        score++;
+      } else {
+        btn.classList.add('wrong');
+      }
+
+      document.getElementById('score').innerText = score;
+
+      const explain = div.querySelector('.explanation');
+      explain.style.display = 'block';
+
+      if (window.MathJax) {
+        MathJax.typesetPromise();
+      }
+    };
+
+    div.appendChild(btn);
+  });
+
+  const exp = document.createElement('div');
+  exp.className = 'explanation';
+  exp.innerHTML = `
+    <strong>Đáp án đúng:</strong> ${q.options[q.answer]}<br><br>
+    <strong>Giải thích:</strong> ${q.explanation}
+    <div class="tip">
+      <strong>Mẹo làm nhanh:</strong> ${q.tip}
+    </div>
+  `;
+
+  div.appendChild(exp);
+
+  return div;
+}
+
+// Tạo section
+const sections = [
+  '5 câu lý thuyết',
+  '5 câu bài tập dễ',
+  '5 câu bài tập trung bình',
+  '5 câu bài tập khó'
+];
+
+sections.forEach((title, idx) => {
+  const sectionTitle = document.createElement('div');
+  sectionTitle.className = 'section-title';
+  sectionTitle.innerText = title;
+  container.appendChild(sectionTitle);
+
+  let start = idx * 5;
+  let end = start + 5;
+
+  questions.slice(start, end).forEach((q, i) => {
+    container.appendChild(createQuestion(q, start + i));
+  });
+});
+
+// Download file hiện tại
+const htmlContent = document.documentElement.outerHTML;
+const blob = new Blob([htmlContent], { type: 'text/html' });
+const url = URL.createObjectURL(blob);
+document.getElementById('downloadLink').href = url;
+
+if (window.MathJax) {
+  MathJax.typesetPromise();
+}
+</script>
+
+</body>
+</html>
